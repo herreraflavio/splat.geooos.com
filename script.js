@@ -10,11 +10,12 @@ theme.hidden = false;
 theme.addEventListener("click", () => {
   const dark = document.body.classList.toggle("dark-mode");
   theme.setAttribute("aria-pressed", String(dark));
-  showLightImage(document.querySelector(".room img"), !dark);
+  const room = document.querySelector(".room img");
+  if (room) showLightImage(room, !dark);
 });
 
-appearance.hidden = false;
-appearance.addEventListener("click", (event) => {
+if (appearance) appearance.hidden = false;
+appearance?.addEventListener("click", (event) => {
   const choice = event.target.closest("button");
   if (!choice || choice.getAttribute("aria-pressed") === "true") return;
 
