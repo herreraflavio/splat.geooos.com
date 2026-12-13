@@ -1,0 +1,371 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  --paper: #fff;
+  --ink: #12121a;
+  --muted: #60616e;
+  --line: #e5e5ec;
+  --accent: #6041e8;
+  --tint: #f2efff;
+  --type-color: linear-gradient(108deg, #741bea 0%, #3b42fa 48%, #009dd9 100%);
+  --header: clamp(90px, 12svh, 138px);
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+  --paper: #101018;
+  --ink: #fafaff;
+  --muted: #b3b4c5;
+  --line: #30303f;
+  --accent: #b9aaff;
+  --tint: #282142;
+  --type-color: linear-gradient(108deg, #b383ff, #748dff 48%, #49e4e4);
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+
+header, footer {
+  width: min(86%, 1248px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  min-height: var(--header);
+}
+
+.brand, .actions, a, .platforms, .platforms span {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  font-size: 2.125rem;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+/* The app icon includes a transparent safe area around the logo. */
+.brand img {
+  width: 2.95em;
+  height: 1.25em;
+  object-fit: cover;
+  margin-inline: -.73em -.5em;
+}
+
+.actions { gap: 16px; }
+.contact, #theme { border-radius: 40px; }
+.contact {
+  gap: 10px;
+  padding: 13px 21px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .96rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.arrow, #theme svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow { width: 1.12em; height: 1.12em; }
+#theme {
+  border: none;
+  padding: 11px;
+  background: transparent;
+}
+#theme svg { width: 22px; height: 22px; }
+#theme .sun, .dark-mode #theme .moon { display: none; }
+.dark-mode #theme .sun { display: block; }
+
+@media (hover: hover) {
+  #theme:hover { background: var(--tint); }
+  .contact:hover { background: var(--accent); }
+  .explore:hover, footer a:hover { color: var(--accent); }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: min(1040px, 100svh - var(--header));
+  align-items: center;
+  row-gap: 2svh;
+  padding-block: 1.5svh 3svh;
+  padding-inline: max(8.5%, (100% - 1200px) / 2);
+}
+
+.intro { width: 54%; }
+
+h1 {
+  font-size: min(7.4vw, 7.125rem);
+  line-height: .98;
+  font-weight: 680;
+  letter-spacing: -.025em;
+  word-spacing: .02em;
+  margin: 0 0 .25em -.045em;
+}
+
+h1 span {
+  background: var(--type-color);
+  background-clip: text;
+  color: transparent;
+  padding-right: .05em;
+}
+
+.description {
+  font-size: clamp(1.125rem, 1.48vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--muted);
+  max-width: min(22em, 93%);
+  text-wrap: balance;
+}
+
+.platforms {
+  margin-top: 2.125rem;
+  gap: .85em;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -.018em;
+}
+
+.platforms span { gap: .4em; color: var(--ink); font-weight: 600; }
+.platforms svg { width: 1.42em; height: 1.42em; fill: currentColor; }
+.platforms span + span {
+  border-left: 1px solid var(--line);
+  padding-left: .85em;
+}
+
+.room {
+  position: absolute;
+  inset: calc(-1 * var(--header)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.room img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 88%, transparent) 31%, transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 78%, transparent), transparent 28% 69%, var(--paper) 99%);
+}
+
+.explore {
+  justify-self: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .96rem;
+  font-weight: 550;
+}
+
+#preview {
+  width: min(86%, 1248px);
+  margin-inline: auto;
+  padding: clamp(42px, 6svh, 84px) min(3vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(30px, 4.5svh, 56px);
+}
+
+h2 {
+  font-size: clamp(2.15rem, 3.65vw, 3.3rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+}
+
+.appearance {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+
+.appearance button {
+  color: var(--muted);
+  background: transparent;
+  border-radius: inherit;
+  border: none;
+  padding: 10px 22px;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.appearance button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  text-align: center;
+}
+
+figcaption {
+  margin: clamp(24px, 3svh, 36px) auto 0;
+  max-width: 19rem;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+figcaption p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.27vw, 1.1rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.device {
+  width: min(94%, clamp(216px, 31svh, 286px));
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.phone {
+  position: relative;
+  border-radius: 16cqw;
+  padding: 3.8%;
+  background: linear-gradient(120deg, #252528, #040405 28%, #151515);
+  box-shadow:
+    inset 0 0 0 1px #353535,
+    inset 0 0 0 2px #c3c3c4,
+    inset 0 0 0 3.5px #656567,
+    inset 0 0 0 4px #1a1a1a,
+    0 2px 4px #16132e20,
+    0 16px 30px -14px #16132e40,
+    0 38px 62px -26px #2a216c4d;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12.5cqw;
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: -.75cqw;
+  width: .85cqw;
+  height: 7%;
+  border-radius: 2px;
+  background: #49494d;
+  box-shadow: 0 18cqw #49494d, 100.65cqw 12cqw #49494d;
+}
+
+footer {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(20px, 3vh, 38px);
+  font-size: .9rem;
+  letter-spacing: -.01em;
+}
+
+footer small { font: inherit; }
+footer a { gap: 5px; }
+footer img { margin-left: 3px; }
+footer strong { color: var(--ink); font-weight: 650; }
+
+@media (max-width: 1000px) {
+  .hero { padding-inline: 7%; }
+  #preview { padding-inline: 0; }
+}
+
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .hero {
+    grid-template-rows: auto minmax(min(64vw, 470px), 1fr) auto;
+    text-align: center;
+    gap: 0;
+    padding-block: 20px 18px;
+    padding-inline: 5%;
+  }
+  .intro { width: 100%; }
+  h1 { font-size: clamp(3.35rem, 16vw, 5rem); margin-bottom: 20px; }
+  .description { margin-inline: auto; max-width: 22em; }
+  .platforms { justify-content: center; margin-top: 24px; font-size: clamp(.875rem, 4.35vw, 1rem); }
+  .room { grid-row: 2 / 4; inset: -4vw 0 -18px; }
+  .room img { object-position: 92% 50%; }
+  .room::after {
+    background: linear-gradient(var(--paper), transparent 32% 64%, var(--paper) 98%);
+  }
+  .explore { grid-row: 3; }
+}
+
+@media (max-width: 720px) {
+  header, footer { width: 89%; }
+  body { --header: 88px; }
+  .brand { font-size: 1.75rem; }
+  .actions { gap: 5px; }
+  .contact { padding: 11px 15px; font-size: .84rem; gap: 7px; }
+  .description { font-size: 1.0625rem; }
+  .preview-heading { flex-direction: column; gap: 16px; }
+  .screens { grid-template-columns: 100%; gap: 56px; }
+  .device { width: min(70vw, 280px); }
+  figcaption { margin-top: 26px; }
+  footer { font-size: .8rem; }
+}
+
+@media (max-width: 350px) {
+  .brand { font-size: 1.5rem; }
+  .contact { padding-inline: 12px; }
+}
+
+@media (forced-colors: active) {
+  h1 span { color: CanvasText; }
+}
