@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Support and FAQ — Splat Room Studio</title>
-    <meta name="description" content="Get help with Splat Room Studio on iPhone, iPad or Android. Explore rooms, preview a sample scan, manage your account or contact support.">
+    <meta name="description" content="Join the Splat Room Studio beta on iPhone, iPad or Android, find out what to test, report a bug or get help with your account.">
     <link rel="canonical" href="https://splat.geooos.com/support/">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=beta">
     <script src="/script.js" defer></script>
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-pXZ8LaLtbUwNkgTpMHbAY.js"></script>
@@ -16,14 +16,14 @@
       plausible.init()
     </script>
   </head>
-  <body class="dark-mode">
+  <body>
     <header>
       <a class="brand" href="/" aria-label="Splat home">
         <img src="/assets/splat.png" width="1024" height="1024" alt="">
         Splat
       </a>
       <div class="actions">
-        <button id="theme" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+        <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.9 13.7A9 9 0 0 1 10.3 3.1a9 9 0 1 0 10.6 10.6Z"/>
           </svg>
@@ -42,7 +42,7 @@
     <main class="guide">
       <p class="eyebrow">Splat Room Studio</p>
       <h1>How can we <span>help?</span></h1>
-      <p class="lead">Email <a href="mailto:contact@flavioherrera.com?subject=Splat%20support">contact@flavioherrera.com</a> for help with Splat Room Studio, to report a problem or to suggest a feature.</p>
+      <p class="lead">Join the beta on <a href="/#ios">iPhone or iPad</a> or <a href="/#android">Android</a>. If you need help, email <a href="mailto:contact@flavioherrera.com?subject=Splat%20support">contact@flavioherrera.com</a>.</p>
       <div class="guide-layout">
         <nav class="guide-links" aria-label="Help topics">
           <a href="/support/" aria-current="page">Support &amp; FAQ</a>
@@ -51,14 +51,37 @@
           <a href="/community/">Community guidelines</a>
         </nav>
         <article>
-          <section>
-            <h2>Getting started</h2>
-            <p>Open <strong>Places</strong> and choose <strong>The studio</strong> under <strong>Personal &amp; Family</strong>. Select a floor and tap a room to see what’s inside. You can explore the furnished home without signing in.</p>
-            <p>Tap a green <strong>build room</strong> marker beside a doorway and choose <strong>Create manually</strong>. To see the new layout from above, switch to the floor plan.</p>
+          <section id="testing">
+            <h2>What to test in the beta</h2>
+            <p>Open <strong>Places</strong> and choose <strong>The studio</strong> under <strong>Personal &amp; Family</strong>. You can explore without a Splat account.</p>
+            <ul>
+              <li>Explore the furnished home in 3D. Choose a floor and tap a room to look inside.</li>
+              <li>Tap a green <strong>build room</strong> marker beside a doorway and choose <strong>Create manually</strong> to add a room.</li>
+              <li>Move a sofa or table to try a different furniture layout.</li>
+              <li>Switch between 3D and floor plan views to compare your layout.</li>
+              <li>Open the camera menu and choose <strong>Preview sample room scan</strong>.</li>
+              <li>Try the simulated smart home controls. Dim a lamp or change its color.</li>
+              <li>Close and reopen Splat to check that your changes were saved.</li>
+            </ul>
+            <p>Live room scanning and video uploads are disabled in this early beta. Smart device controls only affect the 3D model.</p>
+          </section>
+          <section id="feedback">
+            <h2>Send beta feedback</h2>
+            <p>Found a bug, a slowdown or something confusing? Tell us your device model, operating system, app version and what happened. Include a screenshot if you can. Leave out passwords, sign-in codes, private room images and precise home locations.</p>
+            <p>We’d also love to hear your first impressions and feature ideas. Email us or reply to the beta announcement on Discord.</p>
+            <p><a class="mail" href="mailto:contact@flavioherrera.com?subject=Splat%20beta%20feedback">Email Splat support</a></p>
           </section>
           <section id="faq">
             <h2>Frequently asked questions</h2>
             <details open>
+              <summary>Where can I get the beta?</summary>
+              <p>Both betas are open. Follow the <a href="/#ios">TestFlight steps for iPhone and iPad</a> or the <a href="/#android">Google Play steps for Android</a>. The Android beta is currently available only in the US.</p>
+            </details>
+            <details>
+              <summary>Why can’t I see Splat on Google Play?</summary>
+              <p>Join the Google Group first, then enroll as a tester before opening the store listing. Use the same Google account for all three steps, including in the Play Store app. <a href="/#android">Review the Android steps</a>.</p>
+            </details>
+            <details>
               <summary>Can I record my room with the camera?</summary>
               <p>The beta has live room recording and video uploads turned off. In The studio, tap the camera, choose <strong>Preview sample room scan</strong>, then <strong>Show floor plan</strong>. The sample works without camera access.</p>
             </details>
@@ -82,15 +105,6 @@
               <summary>How do I report a post or remove my account?</summary>
               <p>Use the post’s report option or follow the <a href="/community/">community guidelines</a>. To close your account, use the <a href="/delete-account/">account deletion instructions</a>, including the option to request deletion by email.</p>
             </details>
-            <details>
-              <summary>Where can I get the beta?</summary>
-              <p>Access is limited to invited testers on TestFlight and Google Play closed testing. There is no public enrollment link.</p>
-            </details>
-          </section>
-          <section>
-            <h2>Report a problem</h2>
-            <p>Tell us your device model, operating system, app version and what happened just before the problem. Please leave out passwords, sign-in codes, private room images and precise home locations.</p>
-            <p><a class="mail" href="mailto:contact@flavioherrera.com?subject=Splat%20beta%20feedback">Email Splat support</a></p>
           </section>
         </article>
       </div>
